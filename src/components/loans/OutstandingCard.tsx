@@ -10,20 +10,20 @@ export function OutstandingCard({
   onUpdateClick: () => void;
 }) {
   return (
-    <section className="rounded-xl border border-[#E2E8F0] bg-white p-6 shadow-2xs">
+    <section className="rounded-[12px] border border-[#C4C6CF] bg-white p-6">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h2 className="text-base font-bold text-[#0F172A]">
+          <h2 className="font-heading text-[16px] font-semibold text-[#0B1C30]">
             Outstanding amount
           </h2>
-          <p className="mt-0.5 text-xs text-[#64748B]">
+          <p className="mt-0.5 text-[12px] text-[#43474E]">
             Shown only when a value and source are recorded
           </p>
         </div>
         <button
           type="button"
           onClick={onUpdateClick}
-          className="text-xs font-semibold text-[#072448] hover:text-[#1668DC] cursor-pointer"
+          className="text-[12.5px] font-semibold text-[#022448] hover:text-[#1769D2] cursor-pointer"
         >
           {outstanding ? 'Update' : 'Record'}
         </button>

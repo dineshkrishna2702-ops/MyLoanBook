@@ -208,7 +208,7 @@ export function LoanDetailsPage() {
               aria-label="Switch between saved loans"
               value={loan.id}
               onChange={(e) => navigate(`/loans/${e.target.value}`)}
-              className="h-8 max-w-[260px] rounded-lg border border-white/15 bg-[#122643] px-2.5 text-xs font-medium text-white focus:border-[#60A5FA] focus:outline-none"
+              className="h-8 max-w-[260px] rounded-lg border border-[#43474E] bg-[#102034] px-2.5 text-xs font-medium text-white focus:border-[#1769D2] focus:outline-none"
             >
               {allLoans.map((item) => (
                 <option key={item.id} value={item.id}>

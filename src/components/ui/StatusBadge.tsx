@@ -6,14 +6,14 @@ import { formatSourceAndStatus, formatSourceLabel } from '../../utils/formatters
 export function LoanStatusBadge({ status }: { status: LoanStatus }) {
   if (status === 'active') {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DCFCE7] px-2.5 py-0.5 text-xs font-medium text-[#15803D]">
-        <span className="h-1.5 w-1.5 rounded-full bg-[#16A34A]" />
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#C5FFCA] px-2.5 py-0.5 text-[12px] font-medium text-[#006D30]">
+        <span className="h-1.5 w-1.5 rounded-full bg-[#006D30]" />
         Active
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F1F5F9] border border-[#E2E8F0] px-2.5 py-0.5 text-xs font-medium text-[#475569]">
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C4C6CF] bg-[#EFF4FF] px-2.5 py-0.5 text-[12px] font-medium text-[#43474E]">
       <span className="h-1.5 w-1.5 rounded-full bg-[#64748B]" />
       Archived
     </span>

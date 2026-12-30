@@ -21,13 +21,17 @@ interface RepaymentModalProps {
   onClose: () => void;
   loanId: string;
   defaultEmiAmount: number;
+  defaultPaymentDate?: string;
+  defaultNotes?: string;
   editingRepayment: RepaymentRow | null;
   onSave: (payload: RepaymentPayload, repaymentId?: string) => Promise<void>;
 }
 
 function buildInitialState(
   editingRepayment: RepaymentRow | null,
-  defaultEmiAmount: number
+  defaultEmiAmount: number,
+  defaultPaymentDate?: string,
+  defaultNotes?: string
 ): RepaymentFormInput {
   if (editingRepayment) {
     return {
@@ -43,12 +47,12 @@ function buildInitialState(
     };
   }
   return {
-    payment_date: getTodayISO(),
+    payment_date: defaultPaymentDate ?? getTodayISO(),
     amount: String(defaultEmiAmount),
     classification: 'full_instalment',
     information_source: 'user_entered',
     payment_status: 'recorded',
-    notes: '',
+    notes: defaultNotes ?? '',
   };
 }
 
@@ -57,11 +61,18 @@ export function RepaymentModal({
   onClose,
   loanId,
   defaultEmiAmount,
+  defaultPaymentDate,
+  defaultNotes,
   editingRepayment,
   onSave,
 }: RepaymentModalProps) {
   const [values, setValues] = useState<RepaymentFormInput>(() =>
-    buildInitialState(editingRepayment, defaultEmiAmount)
+    buildInitialState(
+      editingRepayment,
+      defaultEmiAmount,
+      defaultPaymentDate,
+      defaultNotes
+    )
   );
   const [errors, setErrors] = useState<ValidationErrors<RepaymentFormInput>>({});
   const [submitting, setSubmitting] = useState(false);
@@ -69,11 +80,18 @@ export function RepaymentModal({
 
   useEffect(() => {
     if (open) {
-      setValues(buildInitialState(editingRepayment, defaultEmiAmount));
+      setValues(
+        buildInitialState(
+          editingRepayment,
+          defaultEmiAmount,
+          defaultPaymentDate,
+          defaultNotes
+        )
+      );
       setErrors({});
       setSubmitError(null);
     }
-  }, [open, editingRepayment, defaultEmiAmount]);
+  }, [open, editingRepayment, defaultEmiAmount, defaultPaymentDate, defaultNotes]);
 
   const handleSourceChange = (source: InformationSource) => {
     setValues((prev) => ({

@@ -1,22 +1,36 @@
-import { BookOpen } from 'lucide-react';
-
-export function BrandLogo({ dark = false }: { dark?: boolean }) {
+export function BrandLogo({
+  dark = false,
+  subtitle,
+}: {
+  dark?: boolean;
+  subtitle?: string;
+}) {
   return (
     <div className="flex items-center gap-2.5">
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#1668DC] text-white shadow-xs">
-        <BookOpen className="h-5 w-5" />
+      <div
+        className={`flex shrink-0 items-center justify-center bg-[#1769D2] shadow-xs overflow-hidden ${
+          dark ? 'h-8 w-8 rounded-lg' : 'h-9 w-9 rounded-lg bg-[#1668DC]'
+        }`}
+      >
+        <img
+          src="/favicon.png"
+          alt="MyLoanBook"
+          className={dark ? 'h-5 w-5 object-contain' : 'h-6 w-6 object-contain'}
+        />
       </div>
       <div className="leading-tight">
         <div
-          className={`text-base font-bold tracking-tight ${
-            dark ? 'text-white' : 'text-[#0F172A]'
+          className={`font-heading font-semibold tracking-tight ${
+            dark
+              ? 'text-[16.5px] leading-5 text-[#D3E4FE]'
+              : 'text-[16px] leading-6 font-bold tracking-[-0.4px] text-[#0F172A]'
           }`}
         >
           MyLoanBook
         </div>
         {dark && (
-          <div className="text-[11px] font-normal text-[#94A3B8]">
-            Manual records
+          <div className="text-[11px] leading-3.5 font-medium tracking-[0.15px] text-[#C4C6CF]">
+            {subtitle ?? 'Manual records'}
           </div>
         )}
       </div>

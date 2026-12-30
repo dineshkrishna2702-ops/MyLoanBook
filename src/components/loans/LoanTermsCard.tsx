@@ -4,10 +4,10 @@ import { SourceBadge } from '../ui/StatusBadge';
 
 export function LoanTermsCard({ loan }: { loan: LoanRow }) {
   return (
-    <section className="rounded-xl border border-[#E2E8F0] bg-white p-6 shadow-2xs">
+    <section className="rounded-[12px] border border-[#C4C6CF] bg-white p-6">
       <div className="border-b border-[#E2E8F0] pb-4">
-        <h2 className="text-base font-bold text-[#0F172A]">Loan terms</h2>
-        <p className="mt-0.5 text-xs text-[#64748B]">
+        <h2 className="font-heading text-[16px] font-semibold text-[#0B1C30]">Loan terms</h2>
+        <p className="mt-0.5 text-[12px] text-[#43474E]">
           Each field shows its information source
         </p>
       </div>

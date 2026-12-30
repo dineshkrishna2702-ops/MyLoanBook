@@ -87,8 +87,8 @@ export function AddLoanPage() {
         <span>Back to loan overview</span>
       </Link>
 
-      <div className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#122643] px-3 py-1.5 text-xs font-medium text-[#CBD5E1]">
-        <FilePenLine className="h-3.5 w-3.5 text-[#93C5FD]" />
+      <div className="inline-flex items-center gap-1.5 rounded-full border border-[#43474E] bg-[#102034] px-3 py-1.5 text-xs font-medium text-[#C4C6CF]">
+        <FilePenLine className="h-3.5 w-3.5 text-[#ADC8F5]" />
         <span>Manual entry · User-entered</span>
       </div>
     </div>

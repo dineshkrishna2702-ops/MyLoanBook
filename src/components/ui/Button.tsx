@@ -21,19 +21,19 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    'bg-[#072448] text-white hover:bg-[#0D3262] focus-visible:ring-[#1668DC] shadow-xs',
+    'bg-[#022448] text-white hover:bg-[#093768] focus-visible:ring-[#1769D2] shadow-xs',
   accent:
-    'bg-[#1668DC] text-white hover:bg-[#1256B8] focus-visible:ring-[#1668DC] shadow-xs',
+    'bg-[#1769D2] text-white hover:bg-[#1256B8] focus-visible:ring-[#1769D2] shadow-xs',
   secondary:
-    'bg-white text-[#0F172A] border border-[#CBD5E1] hover:bg-[#F8FAFC] focus-visible:ring-[#1668DC]',
+    'bg-white text-[#0B1C30] border border-[#C4C6CF] hover:bg-[#F8F9FF] focus-visible:ring-[#1769D2]',
   danger:
-    'bg-[#DC2626] text-white hover:bg-[#B91C1C] focus-visible:ring-[#DC2626] shadow-xs',
+    'bg-[#B91C1C] text-white hover:bg-[#93000B] focus-visible:ring-[#B91C1C] shadow-xs',
   ghostDark:
-    'bg-[#122643] text-white border border-white/15 hover:bg-[#1A3459] focus-visible:ring-white/40',
+    'bg-[#102034] text-white border border-[#43474E] hover:bg-[#1B2B3F] focus-visible:ring-white/40',
   textDanger:
-    'bg-transparent text-[#DC2626] hover:bg-[#FEF2F2] focus-visible:ring-[#DC2626]',
+    'bg-transparent text-[#B91C1C] hover:bg-[#FFDAD6]/40 focus-visible:ring-[#B91C1C]',
   textPrimary:
-    'bg-transparent text-[#072448] hover:bg-[#EFF6FF] focus-visible:ring-[#1668DC]',
+    'bg-transparent text-[#022448] hover:bg-[#EFF4FF] focus-visible:ring-[#1769D2]',
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {

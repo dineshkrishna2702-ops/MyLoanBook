@@ -78,6 +78,31 @@ export async function signUpWithEmail({
   return { user: data.user, session: data.session };
 }
 
+export async function signInWithGoogle(): Promise<void> {
+  const supabase = getSupabaseClient();
+  const { error } = await supabase.auth.signInWithOAuth({
+    provider: 'google',
+    options: {
+      redirectTo: `${window.location.origin}/`,
+    },
+  });
+
+  if (error) {
+    throw new Error(mapAuthErrorMessage(error));
+  }
+}
+
+export async function sendPasswordResetEmail(email: string): Promise<void> {
+  const supabase = getSupabaseClient();
+  const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+    redirectTo: `${window.location.origin}/login`,
+  });
+
+  if (error) {
+    throw new Error(mapAuthErrorMessage(error));
+  }
+}
+
 export async function signOut(): Promise<void> {
   const supabase = getSupabaseClient();
   const { error } = await supabase.auth.signOut();
